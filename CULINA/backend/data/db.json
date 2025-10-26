@@ -1,0 +1,17 @@
+{
+  "recipes": [],
+  "mealPlans": [
+    {
+      "id": "64248f97-e050-42e0-aa5f-4a333132b0f7",
+      "day": "Monday",
+      "calories": 987,
+      "notes": "jnhg",
+      "meals": {
+        "breakfast": "jnhgfc",
+        "lunch": "jnhg",
+        "dinner": "jnhg"
+      },
+      "updatedAt": "2025-10-26T08:44:05.265Z"
+    }
+  ]
+}

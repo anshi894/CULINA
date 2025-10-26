@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe Finder & Meal Planner - Project Guide</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        background: #0f172a;
+        color: #e2e8f0;
+        --card-bg: rgba(15, 23, 42, 0.8);
+        --border: rgba(226, 232, 240, 0.12);
+        --accent: #34d399;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, rgba(52, 211, 153, 0.2), rgba(15, 23, 42, 0.95));
+      }
+      .page {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 4rem;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #fff;
+        letter-spacing: -0.01em;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .hero {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.65));
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 40px 120px rgba(5, 5, 15, 0.55);
+      }
+      .hero p {
+        margin-top: 1rem;
+        color: rgba(226, 232, 240, 0.85);
+        max-width: 720px;
+      }
+      .grid {
+        display: grid;
+        gap: 1.5rem;
+      }
+      @media (min-width: 768px) {
+        .grid.two {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 1.75rem;
+        box-shadow: 0 25px 80px rgba(2, 6, 23, 0.5);
+      }
+      .card h2 {
+        margin-top: 0;
+        font-size: 1.2rem;
+      }
+      .list {
+        margin: 0;
+        padding-left: 1.1rem;
+        color: rgba(226, 232, 240, 0.9);
+      }
+      .list li + li {
+        margin-top: 0.35rem;
+      }
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+      .table th,
+      .table td {
+        border: 1px solid var(--border);
+        padding: 0.65rem 0.8rem;
+        text-align: left;
+      }
+      .table th {
+        background: rgba(148, 163, 184, 0.12);
+        font-weight: 600;
+      }
+      code {
+        font-family: "JetBrains Mono", Consolas, "SFMono-Regular", monospace;
+        background: rgba(15, 23, 42, 0.8);
+        padding: 0.2rem 0.4rem;
+        border-radius: 6px;
+        border: 1px solid rgba(226, 232, 240, 0.08);
+        font-size: 0.9em;
+      }
+      pre {
+        background: rgba(15, 23, 42, 0.85);
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        padding: 1rem 1.25rem;
+        overflow-x: auto;
+        font-size: 0.92rem;
+      }
+      footer {
+        margin-top: 3rem;
+        text-align: center;
+        color: rgba(226, 232, 240, 0.6);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow" style="text-transform: uppercase; letter-spacing: 0.3em; color: rgba(248, 250, 252, 0.65); font-size: 0.8rem;">
+          React + Express + Tailwind
+        </p>
+        <h1>Recipe Finder & Meal Planner</h1>
+        <p>
+          Full-stack demo pairing a Vite/React + Tailwind client with an Express API. Recipes stream directly from the
+          Spoonacular service, while custom meal plans remain on the server inside a simple JSON datastore. Search curated dishes,
+          click tags to explore related cuisines, expand instructions inline (or open them on Spoonacular), and manage weekly plans
+          with real CRUD actions.
+        </p>
+      </header>
+
+      <section class="card" style="margin-top: -0.5rem;">
+        <h2>How It Works</h2>
+        <ul class="list">
+          <li>
+            Live recipe search hits Spoonacular’s <code>complexSearch</code> endpoint through the Node API, which normalizes
+            nutrition, tags, and instructions before returning the payload.
+          </li>
+          <li>
+            Instruction toggles fetch Spoonacular’s detail endpoint only when needed and cache the response until you collapse the
+            card again.
+          </li>
+          <li>
+            Clicking a green tag rewrites the filter bar and reruns the search with that diet/cuisine.
+          </li>
+          <li>
+            Meal plans are saved to <code>backend/data/db.json</code>; the API exposes CRUD routes plus dashboard aggregates.
+          </li>
+          <li>
+            <code>start.ps1</code> installs dependencies (when needed) and opens backend/frontend dev servers in separate windows.
+          </li>
+        </ul>
+      </section>
+
+      <section class="grid two">
+        <article class="card">
+          <h2>Project Layout</h2>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Path</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>frontend/</code></td>
+                <td>React app (Vite) styled with Tailwind; fetches data from the Node API.</td>
+              </tr>
+              <tr>
+                <td><code>backend/</code></td>
+                <td>Express server that proxies Spoonacular for recipes and stores meal plans in <code>data/db.json</code>.</td>
+              </tr>
+              <tr>
+                <td><code>start.ps1</code></td>
+                <td>PowerShell helper that installs dependencies and launches both apps.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="card">
+          <h2>Prerequisites</h2>
+          <ul class="list">
+            <li>Node.js 18+ (npm included)</li>
+            <li>PowerShell for the convenience script (optional)</li>
+          </ul>
+          <h3 style="margin-top: 1.5rem;">Tech Snapshot</h3>
+          <ul class="list">
+            <li>Frontend: React 19, Vite 7, Tailwind 3.4</li>
+            <li>Backend: Express 5, JSON file storage</li>
+            <li>Tooling: Nodemon, ESLint, PostCSS</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Spoonacular API Key</h2>
+        <p>
+          Recipes are loaded live from the Spoonacular API. Set the <code>SPOONACULAR_API_KEY</code> environment variable before
+          launching the backend (or the helper script will inherit it):
+        </p>
+        <pre><code># PowerShell / Windows
+$env:SPOONACULAR_API_KEY="your-key-here"
+
+# macOS / Linux shells
+export SPOONACULAR_API_KEY="your-key-here"</code></pre>
+        <p style="margin-top: 0.6rem;">
+          A demo key is baked in for quick verification, but you should override it with your own key for production or classroom
+          submissions.
+        </p>
+      </section>
+
+      <section class="card" style="margin-top: 1.5rem;">
+        <h2>Quick Start · One Command</h2>
+        <pre><code>cd &lt;project-root&gt;
+powershell -ExecutionPolicy Bypass -File .\start.ps1</code></pre>
+        <ol class="list" style="margin-top: 1rem;">
+          <li>Checks that <code>node</code> and <code>npm</code> exist.</li>
+          <li>Installs dependencies inside <code>backend/</code> and <code>frontend/</code> when needed (skip with <code>-SkipInstall</code>).</li>
+          <li>Opens two terminals running <code>npm run dev</code> for the API and client.</li>
+        </ol>
+      </section>
+
+      <section class="card" style="margin-top: 1.5rem;">
+        <h2>Manual Startup</h2>
+        <pre><code># Terminal 1 - API
+cd backend
+npm install
+npm run dev
+
+# Terminal 2 - Frontend
+cd frontend
+npm install
+npm run dev</code></pre>
+        <p>
+          The frontend expects the API at <code>http://localhost:5000/api</code>. Override with a <code>.env</code> inside
+          <code>frontend/</code>:
+        </p>
+        <pre><code>VITE_API_URL=https://your-domain.example.com/api</code></pre>
+      </section>
+
+      <section class="card" style="margin-top: 1.5rem;">
+        <h2>Scripts & Tooling</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Location</th>
+              <th>Command</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="3"><code>backend/</code></td>
+              <td><code>npm run dev</code></td>
+              <td>Express with Nodemon on port 5000.</td>
+            </tr>
+            <tr>
+              <td><code>npm start</code></td>
+              <td>Plain Node server (production style).</td>
+            </tr>
+            <tr>
+              <td><code>npm run smoke</code></td>
+              <td>Boots API on a random port and hits <code>/api/health</code>.</td>
+            </tr>
+            <tr>
+              <td rowspan="3"><code>frontend/</code></td>
+              <td><code>npm run dev</code></td>
+              <td>Vite dev server (HMR on port 5173).</td>
+            </tr>
+            <tr>
+              <td><code>npm run build</code></td>
+              <td>Production bundle in <code>dist/</code>.</td>
+            </tr>
+            <tr>
+              <td><code>npm run preview</code></td>
+              <td>Serve the built bundle for final checks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" style="margin-top: 1.5rem;">
+        <h2>API Overview</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Endpoint</th>
+              <th>Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GET</td>
+              <td><code>/api/health</code></td>
+              <td>Status & counts (used by smoke test).</td>
+            </tr>
+            <tr>
+              <td>GET</td>
+              <td><code>/api/recipes</code></td>
+              <td>Proxies Spoonacular search with optional <code>search</code>, <code>tag</code>, <code>maxCalories</code>.</td>
+            </tr>
+            <tr>
+              <td>GET</td>
+              <td><code>/api/recipes/:id</code></td>
+              <td>Loads full recipe info from Spoonacular.</td>
+            </tr>
+            <tr>
+              <td>GET</td>
+              <td><code>/api/meal-plans</code></td>
+              <td>List plans (use <code>?day=Monday</code> to filter).</td>
+            </tr>
+            <tr>
+              <td>GET</td>
+              <td><code>/api/meal-plans/:id</code></td>
+              <td>Fetch plan for editing.</td>
+            </tr>
+            <tr>
+              <td>POST</td>
+              <td><code>/api/meal-plans</code></td>
+              <td>Create plan (needs at least one meal).</td>
+            </tr>
+            <tr>
+              <td>PUT</td>
+              <td><code>/api/meal-plans/:id</code></td>
+              <td>Update existing plan.</td>
+            </tr>
+            <tr>
+              <td>DELETE</td>
+              <td><code>/api/meal-plans/:id</code></td>
+              <td>Remove plan.</td>
+            </tr>
+            <tr>
+              <td>GET</td>
+              <td><code>/api/dashboard</code></td>
+              <td>Totals, average calories, top tags, upcoming meals.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 1rem;">
+          Meal-plan data lives in <code>backend/data/db.json</code>, so you can pre-seed plans while the server is stopped. Recipes
+          are always fetched live from Spoonacular.
+        </p>
+      </section>
+
+      <section class="grid two" style="margin-top: 1.5rem;">
+        <article class="card">
+          <h2>Frontend Notes</h2>
+          <ul class="list">
+            <li>React 19 + Vite 7 + Tailwind 3.4.</li>
+            <li>Dark styling lives in <code>frontend/src/index.css</code> and <code>tailwind.config.js</code>.</li>
+            <li>API calls are centralized in <code>frontend/src/lib/api.js</code>.</li>
+            <li>
+              <code>frontend/src/App.jsx</code> drives the hero, recipe gallery, planner sidebar, tag-click search, and the lazy
+              loading/caching of full instructions.
+            </li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Testing & Verification</h2>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>Command</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Backend</td>
+                <td><code>cd backend && npm run smoke</code></td>
+                <td>Boots API, calls <code>/api/health</code>, exits with status.</td>
+              </tr>
+              <tr>
+                <td>Frontend</td>
+                <td><code>cd frontend && npm run build</code></td>
+                <td>Compiles the React/Tailwind bundle.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <footer>
+        Built to stay lightweight. Extend the JSON datastore, plug into Mongo/Supabase, or add auth as needed.
+      </footer>
+    </main>
+  </body>
+</html>
